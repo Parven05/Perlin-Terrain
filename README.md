@@ -28,15 +28,8 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | Guide | Description |
 | --- | --- |
 | [Getting started](docs/getting-started.md) | Dependencies, build and terrain controls |
-| [Architecture](docs/architecture.md) | Heightmap, rendering and frame loop |
+| [Architecture](docs/architecture.md) | Heightmap, rendering, frame loop and current limitations |
 | [Terrain generation](docs/terrain-generation.md) | Perlin noise, parameter settings and wireframe geometry |
-
-## Limitations
-
-- **Rendering cost.** The full heightmap is regenerated and every grid cell is drawn each frame, including shared edges. See [Terrain generation](docs/terrain-generation.md).
-- **Terrain representation.** The finite grid displays a wireframe only. Textures, terrain chunks, physics and mesh-level optimization are outside the current implementation.
-- **Rendering lifecycle.** The main loop calls `rlImGuiEnd()` twice per frame, which can result in redundant UI rendering.
-- **Reproducibility.** The noise seed is fixed but the amplitude is randomly selected at startup.
 
 ## AI declaration
 
