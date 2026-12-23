@@ -36,7 +36,7 @@ bottom-left ─ bottom-right
 
 The loops stop one sample before the final row and column because each cell accesses the next sample. Neighboring cells share corners and duplicate some wireframe edges.
 
-The resulting terrain uses a perspective camera updated in orbital mode. Try a lower frequency for broad hills, then increase octaves to see smaller-scale features.
+The resulting terrain uses a perspective camera that is updated in orbital mode. To see broader hills, try a lower frequency. To see smaller-scale features, increase the octaves.
 
 ## References
 

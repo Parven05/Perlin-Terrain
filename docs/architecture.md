@@ -25,10 +25,10 @@ The heightmap is a vector of rows, each containing floating-point elevation valu
 
 ## Extending the project
 
-The window size, cell spacing, amplitude and scroll speed are defined in `main.cpp`. Change them before initialization and rebuild. The current renderer draws line segments directly, so increasing the grid dimensions increases both the sampling and drawing work.
+The window size, cell spacing, amplitude, and scroll speed are defined in `main.cpp`. Change them before initialization and rebuild. The current renderer draws line segments directly. This means that increasing the grid dimensions increases both the sampling and drawing work.
 
 ## Current limitations
 
-The window, terrain update, UI and rendering are implemented in a single function in `main.cpp`. Extracting terrain generation and drawing into separate functions would make the logic easier to extend and test. The frame loop also calls `rlImGuiEnd()` twice, resulting in redundant rendering work.
+The window, terrain update, UI, and rendering are all done in one function in `main.cpp`. Splitting up the terrain generation and drawing into different functions would make the logic easier to change and test. The frame loop also calls `rlImGuiEnd()` twice, which does the same rendering work twice.
 
 The full heightmap is regenerated every frame and neighboring cells draw shared edges twice. The terrain is a finite wireframe grid, with no chunk management or mesh optimization. See [terrain generation](terrain-generation.md) for the sampling and drawing logic.
