@@ -4,24 +4,57 @@
 
 ## Requirements
 
-- Visual Studio 2022 with the Desktop development with C++ workload and Windows SDK.
-- A compatible x64 raylib build.
-- Git for cloning the repository.
+- Windows and Visual Studio 2022 with the **Desktop development with C++** workload, MSVC v143 and a Windows SDK.
+- Git and a network connection.
+- [vcpkg](https://github.com/microsoft/vcpkg) for raylib dependencies.
 
-Dear ImGui, rlImGui and the header-only Perlin noise library are included.
+Dear ImGui, rlImGui and the header-only Perlin noise library are included. Retain their existing project settings.
 
 ## Build and run
 
-1. Open [PerlinTerrain.sln](../PerlinTerrain.sln) and select **Debug | x64**.
-2. Open the project's properties. Under **C/C++ > General > Additional Include Directories**, add raylib's include folder and retain the existing ImGui entries.
-3. Under **Linker > General > Additional Library Directories**, add raylib's library directory.
-4. Under **Linker > Input > Additional Dependencies**, add raylib's library and dependencies required by your distribution (typically `raylib.lib`, `opengl32.lib`, `gdi32.lib` and `winmm.lib` for a static Windows build).
-5. Build with **Ctrl+Shift+B** and run with **F5**. If using shared raylib, place its DLL beside the executable.
+### Set up vcpkg
 
-The checked-in project supplies the ImGui include paths. Raylib must be configured separately.
+If vcpkg is already installed and available on PATH, run `vcpkg integrate install` once if needed. Otherwise, in PowerShell, choose a directory outside the project and run:
+
+```powershell
+git clone https://github.com/microsoft/vcpkg.git
+cd vcpkg
+.\bootstrap-vcpkg.bat
+.\vcpkg.exe integrate install
+$env:Path = "$PWD;$env:Path"
+```
+
+The PATH assignment applies to this PowerShell session. Visual Studio's user-wide integration only needs to be enabled once per vcpkg installation.
+
+### Restore dependencies
+
+Open the project's root directory in the same PowerShell session. Create a local project manifest and add the dependency. Run the manifest creation command only once.
+
+```powershell
+vcpkg new --application
+vcpkg add port raylib
+```
+
+### Build in Visual Studio
+
+1. Open [PerlinTerrain.sln](../PerlinTerrain.sln).
+2. Select **Debug | x64** or **Release | x64**.
+3. Open the C++ project's properties. Select **All Configurations** and **x64**, then under **vcpkg** set **Use Vcpkg Manifest** to **Yes** and the triplet to `x64-windows`. Keep automatic linking enabled.
+4. Build with **Ctrl+Shift+B** and run with **F5**.
+
+Visual Studio uses vcpkg to restore, include and link the package and copy required runtime DLLs. See [Microsoft's MSBuild integration guide](https://learn.microsoft.com/en-us/vcpkg/users/buildsystems/msbuild-integration/) for details.
 
 ## First run
 
 The green wireframe scrolls across a black background while the camera orbits the terrain. Use the **Terrain Controls** panel to adjust frequency (0.01–0.2) and octaves (1–8). Changes take effect on the next heightmap update.
 
-If headers or link symbols cannot be found, check the raylib installation and make sure the libraries match the selected platform. Continue with [terrain generation](terrain-generation.md).
+
+## Troubleshooting
+
+| Problem | Check |
+| --- | --- |
+| Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
+| Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
+| Compiler or API errors | Verify the toolset and installed raylib version. |
+
+Continue with the [architecture guide](architecture.md).
