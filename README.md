@@ -1,6 +1,7 @@
 # Perlin Terrain
 
 [![AI-DECLARATION: assist](https://img.shields.io/badge/䷼%20AI--DECLARATION-assist-fef9c3?labelColor=fef9c3)](https://ai-declaration.md)
+[![Maintenance: inactive](https://img.shields.io/badge/maintenance-inactive-orange)](#project-status)
 
 A procedural terrain generation experiment written in C++17 using raylib and Dear ImGui. It uses Perlin noise to generate and animate a 3D wireframe heightmap.
 
@@ -30,6 +31,10 @@ Follow the [setup guide](docs/getting-started.md) for detailed instructions.
 | [Getting started](docs/getting-started.md) | Dependencies, build and terrain controls |
 | [Architecture](docs/architecture.md) | Heightmap, rendering, frame loop and current limitations |
 | [Terrain generation](docs/terrain-generation.md) | Perlin noise, parameter settings and wireframe geometry |
+
+## Project status
+
+Active development and maintenance have ended. The source code and documentation remain available for learning and reference. Feel free to fork and improve the project under its license.
 
 ## AI declaration
 
