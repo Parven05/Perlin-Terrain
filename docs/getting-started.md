@@ -57,4 +57,4 @@ The green wireframe scrolls across a black background while the camera orbits th
 | Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
 | Compiler or API errors | Verify the toolset and installed raylib version. |
 
-Continue with the [architecture guide](architecture.md).
+Terrain generation uses [siv::PerlinNoise](https://github.com/Reputeless/PerlinNoise).

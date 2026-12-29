@@ -1,6 +1,6 @@
 # Perlin Terrain
 
-A C++17 terrain generator that animates a 3D wireframe using Perlin noise. Adjust the frequency and octaves in real time.
+I built this demo to show how Perlin noise creates hills and valleys. Adjust frequency and octaves to see how they change the terrain.
 
 ![Perlin Terrain preview](https://github.com/user-attachments/assets/14231ded-5d8f-4e77-bd1f-d7eebe26b511)
 
