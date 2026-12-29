@@ -49,12 +49,4 @@ Visual Studio uses vcpkg to restore, include and link the package and copy requi
 The green wireframe scrolls across a black background while the camera orbits the terrain. Use the **Terrain Controls** panel to adjust frequency (0.01–0.2) and octaves (1–8). Changes take effect on the next heightmap update.
 
 
-## Troubleshooting
-
-| Problem | Check |
-| --- | --- |
-| Dependency headers cannot be found | Verify vcpkg integration, manifest mode and the x64 triplet. |
-| Library or runtime errors | Check the vcpkg build output and ensure automatic linking and app-local DLL deployment are enabled. |
-| Compiler or API errors | Verify the toolset and installed raylib version. |
-
 Terrain generation uses [siv::PerlinNoise](https://github.com/Reputeless/PerlinNoise).
